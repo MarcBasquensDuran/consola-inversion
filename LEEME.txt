@@ -140,11 +140,11 @@ FASE 4 · ESTUDIOS A FONDO
 
 ARCHIVO NUEVO
 
-  estudio.js   El cuestionario que escribe el encargo del estudio.
+  estudio.js   Ya no existe: desde la versión 19 lo hace pedir.js.
 
 CÓMO SE USA
 
-  1. Cartera > «Encargar estudio».
+  1. Cartera > «Pedir datos a Claude», tamaño «A fondo».
   2. Elige qué empresas (hay cinco formas de seleccionarlas), hasta
      dónde quieres que llegue y qué quieres que mire.
   3. Copia el encargo y pásamelo en un chat.
@@ -655,3 +655,89 @@ VERSIÓN 16 · NOMBRES EN VEZ DE TICKERS
     iniciales): ábrelo y cámbialo en la ficha → Identidad → Nombre.
   · El encargo de estudio sigue llevando ticker y nombre: así quien
     lo lea no se equivoca de empresa.
+
+
+==============================================================
+VERSIÓN 18 · EL ANALIZADOR DENTRO DE LA CONSOLA
+==============================================================
+
+  Dos archivos nuevos: analizador.js y analizador.html (pesa unos
+  5 MB). No hay que cambiar nada en Google.
+
+  PESTAÑA «ANALIZADOR»
+  · Mis empresas: las acciones de tu cartera y de vigilancia, con su
+    veredicto, su nota y qué datos les faltan.
+  · El analizador: el programa completo, con sus pestañas.
+  El precio lo pone la consola: cuando cambia, el resultado también.
+  Las de EE. UU. salen con sus cuentas oficiales aunque no haya
+  informe. ETF, fondos y criptomonedas no se analizan.
+  Desde la versión 19, «Evitar» enciende una regla del semáforo. Las cifras que entran con cada
+  informe (deuda, PER, caja, acciones) sí pueden encender reglas
+  tuyas que antes no tenían datos.
+
+  PEDIR DATOS A CLAUDE
+  1. «Pedir datos a Claude» mira qué le falta a cada empresa y
+     escribe la petición. De las que ya tienen informe pide solo lo
+     que ha cambiado: cuentas nuevas, precio, fechas que ya pasaron…
+  2. Cópiala y pégala en un chat. Si son muchas, la parte en tandas.
+  3. «Cargar la respuesta» (uno o varios archivos) o «Pegarla».
+  Con la misma respuesta se ponen al día el analizador, tu histórico
+  de indicadores, las cifras del negocio, las hipótesis y las
+  novedades. Como siempre, antes ves todo lo que va a entrar.
+  No lleva cantidades, importes ni pesos de tu cartera.
+
+  DÓNDE SE GUARDA
+  En este aparato y en tu Drive, en un archivo aparte
+  (consola-analizador.json). También va en «Guardar copia».
+  «Deshacer» devuelve la consola a como estaba, pero no quita los
+  informes del analizador: esos se borran o se vuelven a cargar.
+
+
+VERSIÓN 19 · UNA SOLA PETICIÓN, ¿ACIERTA?, BUSCADOR Y MÁS
+==============================================================
+
+  Archivos: index.html, agenda.js, nube.js, analizador.js,
+  analizador.html, sw.js, LEEME.txt, uno nuevo (pedir.js) y la carpeta
+  «herramientas». estudio.js ya no se usa: se puede borrar. No toques
+  config.js. No hay que cambiar nada en Google.
+
+  PEDIR DATOS A CLAUDE
+  Un solo botón, el mismo en Cartera, Analizador y Seguimiento. Tres
+  tamaños: Rápido (precio, cuentas nuevas y novedades), Normal (todo
+  lo que falta y tus hipótesis) y A fondo (además, un estudio escrito).
+  La respuesta se carga entera de una vez.
+
+  SEMÁFORO
+  · Regla nueva: «El analizador dice Evitar» (Alta, Revisar).
+  · Regla nueva: «Tu escenario base es muy optimista». Compara tu
+    precio base con lo que lograron las empresas parecidas en 3 años.
+  · Las dos reglas de PER pasan a «Solo informa»: se ven, pero no
+    cambian el veredicto. Probadas con 10.447 casos de 2010 a 2024, no
+    separaban las que luego cayeron de las que no.
+  · «Emisión de acciones» salta con un 5 % al año, no con un 1 %. Si
+    habías puesto otro número, se respeta.
+  · En Método > Mis reglas ves el resultado de la prueba de cada una
+    y puedes marcar o desmarcar «Solo informa».
+
+  ANALIZADOR
+  · Tu cartera entera: qué parte está en cada veredicto y en sectores
+    de ciclos. Se calcula en tu aparato.
+  · ¿Acierta?: guarda cada resultado con el precio de ese día. Al
+    cumplir un año, lo compara con lo que pasó.
+
+  CRIBADO
+  «Buscar en la base del analizador»: filtra por tamaño, veredicto,
+  nota y tipo. Puedes ponerlas en vigilancia o pasarlas a tus
+  estrategias.
+
+  CALENDARIO
+  Dos avisos nuevos, que puedes apagar en Ajustes: las fechas de tus
+  empresas y cuándo pedir datos nuevos. Salen al volver a enviar los
+  avisos a tu calendario.
+
+  PONER AL DÍA LA BASE DE EE. UU. (cada tres meses)
+  Pide en un chat: «Actualiza la base del analizador». Lo hace el
+  programa herramientas/actualiza_base.py, que comprueba el resultado
+  antes de cambiar nada. Cada vez deja la lista de empresas que
+  entran, salen o cambian de veredicto en
+  herramientas/ultimo-informe.txt.

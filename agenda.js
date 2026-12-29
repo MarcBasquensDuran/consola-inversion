@@ -20,6 +20,10 @@ const Agenda = (() => {
       d: 'Para juzgarla antes de que caduque sin veredicto' },
     { k: 'informe',   n: 'Pedir el informe de seguimiento',
       d: 'Según la cadencia que tengas puesta en Seguimiento' },
+    { k: 'empresa',   n: 'Fechas de tus empresas',
+      d: 'Resultados y otras fechas que conviene vigilar, según sus informes' },
+    { k: 'datos',     n: 'Pedir datos nuevos a Claude',
+      d: 'Cuando ya deberían haber salido las cuentas de lo que tienes en cartera' },
     { k: 'fiscal',    n: 'Cierre fiscal del año',
       d: 'Para decidir si aflorar plusvalías o pérdidas antes del 31 de diciembre' },
     { k: 'caducidad', n: 'Minusvalía a punto de caducar',
@@ -32,6 +36,8 @@ const Agenda = (() => {
       revision:  { on: true,  dias: 0,  hora: '09:00', aviso: 'popup', antes: 0 },
       hipotesis: { on: true,  dias: 7,  hora: '09:00', aviso: 'popup', antes: 0 },
       informe:   { on: true,  dias: 0,  hora: '08:00', aviso: 'popup', antes: 0 },
+      empresa:   { on: true,  dias: 1,  hora: '09:00', aviso: 'popup', antes: 0 },
+      datos:     { on: true,  dias: 0,  hora: '09:00', aviso: 'popup', antes: 0 },
       fiscal:    { on: true,  dias: 30, hora: '10:00', aviso: 'popup', antes: 0 },
       caducidad: { on: true,  dias: 45, hora: '10:00', aviso: 'popup', antes: 0 }
     }
@@ -119,8 +125,11 @@ const Agenda = (() => {
       prox.setDate(prox.getDate() + (Number(aj.cadenciaInforme) || 14));
       añade('informe', prox.toISOString().slice(0, 10),
         'Pedir el informe de seguimiento',
-        'Abre Seguimiento, pulsa «Preparar encargo» y pásamelo. Al volver, carga el paquete.');
+        'Abre Seguimiento y pulsa «Pedir datos a Claude». Al volver, carga la respuesta.');
     }
+
+    /* Las fechas que traen los informes del analizador */
+    if (typeof Analizador !== 'undefined') Analizador.fechas().forEach(x => añade(x.tipo, x.fecha, x.titulo, x.detalle, x.clave));
 
     const año = new Date().getFullYear();
     añade('fiscal', `${año}-12-31`,

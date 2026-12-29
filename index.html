@@ -163,6 +163,7 @@ body.hdr-fuera .tabs{top:0}
 /* Cada sección tiene su color en el subrayado y en el punto de la izquierda */
 .tab[data-tab="semaforo"]{--tc:var(--v-vender)}
 .tab[data-tab="cartera"]{--tc:var(--g1)}
+.tab[data-tab="analizador"]{--tc:var(--g4)}
 .tab[data-tab="analisis"]{--tc:var(--g2)}
 .tab[data-tab="seguimiento"]{--tc:var(--g5)}
 .tab[data-tab="cribado"]{--tc:var(--g4)}
@@ -304,6 +305,7 @@ tr.ref .tick{color:var(--c-ink-soft)}
 .motivos li.alta .sev{background:var(--v-reducir)}
 .motivos li.media .sev{background:var(--v-revisar)}
 .motivos li.baja .sev{background:var(--c-muted)}
+.motivos li.info .sev{background:repeating-linear-gradient(var(--c-muted) 0 4px,transparent 4px 7px)}
 .motivos li b{font-weight:620}
 .motivos li p{font-size:12.5px;color:var(--c-ink-soft)}
 .sin-motivos{padding:10px 12px;font-size:12.5px;color:var(--c-muted);background:var(--c-surface-2);
@@ -835,6 +837,54 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
   .ver-b{display:block!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Analizador ---------- */
+#an-hueco{margin:0 -18px -18px}
+#an-hueco[hidden],#an-mias[hidden],#an-hist[hidden]{display:none}
+#an-marco{display:block;width:100%;height:100%;border:0;background:var(--c-surface)}
+.an-t{padding:0}
+.an-f{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(170px,1fr) minmax(230px,1.5fr) auto;gap:4px 18px;padding:13px 15px;border-bottom:1px solid var(--c-border);align-items:start}
+.an-f:last-child{border-bottom:0}
+.an-q small,.an-d small{display:block;color:var(--c-muted);font-size:12px}
+.an-n{border:0;background:none;padding:0;font-weight:640;font-size:15px;text-align:left;cursor:pointer;color:var(--c-ink)}
+.an-n:hover{text-decoration:underline;text-underline-offset:3px}
+.an-r{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.an-r small{color:var(--c-muted);font-size:12px}
+.an-nota{font-size:19px;letter-spacing:-.02em}
+.an-v{white-space:nowrap;padding:3px 9px;border-radius:var(--r-s);border:1px solid var(--c-border-strong);background:var(--c-surface-2);font-weight:620;font-size:13px}
+.an-v.sol{background:var(--v-mantener-bg);border-color:var(--v-mantener-bd);color:var(--v-mantener)}
+.an-v.evi{background:var(--v-vender-bg);border-color:var(--v-vender-bd);color:var(--v-vender)}
+.an-p{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--c-ink-soft)}
+.an-p b{color:var(--c-ink);font-size:14px}
+.an-d{grid-column:1/3}
+.an-e{display:inline-block;padding:1px 7px;border-radius:20px;font-size:12px;font-weight:600;background:var(--c-surface-2);border:1px solid var(--c-border);color:var(--c-ink-soft)}
+.an-e.si{color:var(--v-mantener);border-color:var(--v-mantener-bd)}.an-e.me{color:var(--v-reducir);border-color:var(--v-reducir-bd)}.an-e.mal{color:var(--v-vender);border-color:var(--v-vender-bd)}
+.an-l{font-size:13px;color:var(--c-ink-soft)}.an-l summary{cursor:pointer;padding:3px 0}.an-l ul{margin:4px 0 6px;padding-left:18px}.an-l li{margin-bottom:4px;max-width:70ch}
+.an-b{grid-column:4;grid-row:1/4;display:flex;flex-direction:column;gap:6px}
+.an-pila{display:flex;gap:2px;height:26px;border-radius:5px;overflow:hidden}.an-pila i,.an-ley i{display:block}
+.c-sol{background:var(--v-mantener)}.c-nor{background:var(--c-border-strong)}.c-evi{background:var(--v-vender)}.c-sin{background:repeating-linear-gradient(45deg,var(--c-border-strong) 0 3px,transparent 3px 7px)}.c-otr{background:var(--g1)}
+.an-ley{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px 16px;font-size:13px}.an-ley li{display:flex;align-items:center;gap:6px}.an-ley i{width:12px;height:12px;border-radius:3px}
+.an-fo{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--c-ink-soft);max-width:78ch}.an-fo li{margin-bottom:5px}
+.an-h{border-bottom:1px solid var(--c-border)}.an-h:last-child{border-bottom:0}.an-h summary{display:flex;align-items:center;gap:10px;padding:11px 15px;cursor:pointer;flex-wrap:wrap}.an-h summary b{flex:1;min-width:120px}.an-h summary small{color:var(--c-muted)}
+.pd-tam{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pd-tam button{text-align:left;border:1px solid var(--c-border-strong);border-radius:var(--r-m);background:var(--c-surface);padding:10px 12px;cursor:pointer}.pd-tam b,.pd-tam span{display:block}.pd-tam span{font-size:12.5px;color:var(--c-ink-soft);line-height:1.35;margin-top:2px}.pd-tam button[aria-pressed=true]{border-color:var(--c-accent);background:var(--c-accent-soft);box-shadow:inset 0 0 0 1px var(--c-accent)}
+@media(max-width:760px){.pd-tam{grid-template-columns:1fr;gap:6px}
+#cb-base .form-grid{grid-template-columns:1fr 1fr}#cb-base .field:last-child{grid-column:1/-1}
+[data-panel=analizador] .an-h th,[data-panel=analizador] .an-h td,[data-panel=analizador] .an-ac th,[data-panel=analizador] .an-ac td{padding-left:4px;padding-right:4px;font-size:12.5px}[data-panel=analizador] .an-h th:first-child,[data-panel=analizador] .an-h td:first-child{padding-left:15px}.an-ac .an-v{padding:2px 6px;font-size:12px}
+.bb-t thead{display:none}.bb-t,.bb-t tbody{display:block;min-width:0}.bb-t tr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 8px;padding:13px 15px;border-bottom:1px solid var(--c-border)}.bb-t td{display:block;padding:0;border:0;text-align:left!important}.bb-t td:first-child{grid-column:1/-1}.bb-t td:nth-child(2){grid-column:1/4}.bb-t td[data-l]::before{content:attr(data-l);display:block;font-size:11px;line-height:1.25;color:var(--c-muted);font-weight:400}.bb-t td:nth-child(3){font-weight:650;font-size:17px;line-height:1.15}.bb-t td:nth-child(11){grid-column:1/4;color:var(--c-ink-soft);align-self:center}.bb-t td:nth-child(12){display:flex;justify-content:flex-end;align-items:center;text-align:right!important}
+#tbl-reglas thead{display:none}#tbl-reglas,#tbl-reglas tbody{display:block;min-width:0;width:100%}#tbl-reglas .regla-row{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px 10px;padding:14px 12px;border-bottom:1px solid var(--c-border)}#tbl-reglas .regla-row td{display:block;padding:0;border:0;text-align:left}#tbl-reglas .regla-nom{grid-column:2/-1}#tbl-reglas .regla-u{grid-column:2}#tbl-reglas .regla-row td:nth-child(5){grid-column:2}#tbl-reglas .regla-row td:nth-child(6)::before{content:'Salta en: ';color:var(--c-muted)}}
+#cb-base .card-h .btn{margin-left:auto}
+.an-h th,.an-h td,.an-ac th,.an-ac td{padding-left:8px;padding-right:8px}.an-ac th{white-space:normal}.an-h table,.an-ac table{min-width:0}
+.an-pasos{margin:0 0 14px;padding-left:20px;font-size:13.5px;color:var(--c-ink-soft)}.an-pasos li{margin-bottom:3px}
+@media(max-width:760px){
+  body.an-dentro .topbar{display:none}
+  body.an-dentro .tabs{top:0}
+  body.an-dentro #avisos{display:none}
+  #an-hueco{margin:0 -11px -48px}
+  .an-f{grid-template-columns:1fr;gap:7px}
+  .an-d,.an-b{grid-column:auto;grid-row:auto}
+  .an-b{flex-direction:row}.an-b .btn,.an-b .btn.mini{padding:9px 13px;font-size:13.5px}
+  .an-n{font-size:16px;padding:4px 0}
+}
 </style>
 </head>
 <body>
@@ -862,6 +912,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
   <div class="tabs-in" id="tabs">
     <button class="tab on" data-tab="semaforo">Semáforo <span class="cnt" id="cnt-alertas">0</span></button>
     <button class="tab" data-tab="cartera">Cartera</button>
+    <button class="tab" data-tab="analizador">Analizador</button>
     <button class="tab" data-tab="analisis">Análisis</button>
     <button class="tab" data-tab="seguimiento">Seguimiento <span class="cnt" id="cnt-novedades">0</span></button>
     <button class="tab" data-tab="cribado">Cribado</button>
@@ -911,6 +962,14 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
         aplica tus propias reglas a los datos que has metido y te dice cuál has incumplido.
       </div>
     </div>
+  </section>
+
+  <!-- ══════════════ ANALIZADOR ══════════════ -->
+  <section class="panel" data-panel="analizador">
+    <nav class="subnav no-print" id="an-sub" aria-label="Partes del analizador"><button data-an-ve="mias" class="on" aria-pressed="true">Mis empresas</button><button data-an-ve="dentro" aria-pressed="false">El analizador</button><button data-an-ve="hist" aria-pressed="false">¿Acierta?</button></nav>
+    <div id="an-mias"></div>
+    <div id="an-hist" hidden></div>
+    <div id="an-hueco" hidden></div>
   </section>
 
   <!-- ══════════════ ANÁLISIS (panel + rendimiento) ══════════════ -->
@@ -1025,7 +1084,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
         <h3>Posiciones</h3>
         <div class="sub" id="cartera-sub"></div>
         <div class="toolbar no-print">
-          <button class="btn pri" id="btn-estudio">Encargar estudio</button>
+          <button class="btn pri" id="btn-estudio">Pedir datos a Claude</button>
           <button class="btn" id="btn-comparar">Comparar</button>
           <button class="btn" id="btn-precios">Actualizar precios</button>
           <button class="btn pri" id="btn-nuevo-activo">Añadir activo</button>
@@ -1074,6 +1133,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
 
   <!-- ══════════════ CRIBADO ══════════════ -->
   <section class="panel" data-panel="cribado">
+    <div class="card no-print" id="cb-base"></div>
     <div class="card no-print">
       <div class="card-h">
         <h3>Universo de empresas</h3>
@@ -1204,11 +1264,11 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
     </div>
     <div class="card">
       <div class="card-h">
-        <h3>Encargo de seguimiento</h3>
+        <h3>Informe de seguimiento</h3>
         <div class="sub" id="seg-sub"></div>
         <div class="toolbar no-print">
-          <button class="btn" id="btn-cargar-informe">Cargar informe</button>
-          <button class="btn pri" id="btn-encargo">Preparar encargo</button>
+          <button class="btn" id="btn-cargar-informe">Cargar la respuesta</button>
+          <button class="btn pri" id="btn-encargo">Pedir datos a Claude</button>
         </div>
       </div>
       <div class="card-b">
@@ -1222,7 +1282,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--c-ink-soft);padding:4p
         </div>
         <div class="field" style="margin-top:12px"><label>Fuentes que quiero que se usen siempre</label>
           <textarea id="seg-fuentes" style="min-height:80px"></textarea></div>
-        <p class="small mut" style="margin-top:6px">Este texto viaja dentro del encargo. Lo que más importa no es qué fuente elijas, sino no cambiarla: dos agregadores distintos calculan el PER de forma distinta y el histórico deja de ser comparable.</p>
+        <p class="small mut" style="margin-top:6px">Este texto viaja dentro de la petición. Lo que más importa no es qué fuente elijas, sino no cambiarla: dos agregadores distintos calculan el PER de forma distinta y el histórico deja de ser comparable.</p>
         </details>
         <div id="seg-estado" style="margin-top:12px"></div>
       </div>
@@ -2367,6 +2427,8 @@ const Store = (() => {
     if (!Array.isArray(d.filosofia.principios)) d.filosofia.principios = [];
     if (!Array.isArray(d.filosofia.checklist)) d.filosofia.checklist = [];
     if (!d.filosofia.reglas || Array.isArray(d.filosofia.reglas)) d.filosofia.reglas = {};
+    /* v19: el umbral de fábrica de «Emisión de acciones» pasa del 1 % al 5 %. Si pusiste otro, se respeta */
+    if (!d.filosofia.v19) { const q = d.filosofia.reglas.dilucion; if (q && Number(q.umbral) === 1) delete q.umbral; d.filosofia.v19 = true; }
     d.activos = Array.isArray(d.activos) ? d.activos : [];
     d.operaciones = Array.isArray(d.operaciones) ? d.operaciones : [];
     d.revisiones = Array.isArray(d.revisiones) ? d.revisiones : [];
@@ -3444,6 +3506,17 @@ const CATALOGO = [
     }
   },
   {
+    id: 'analizador_evitar', nombre: 'El analizador dice «Evitar»',
+    desc: 'El veredicto del Analizador: riesgo alto de caer a la mitad en un año o de emitir muchas acciones. Es una alarma más, no una orden de venta.',
+    prueba: [25, 8],
+    tipos: ['accion', 'reit'], severidad: 'alta', accion: 'revisar', umbral: null,
+    evaluar: ({ a }) => {
+      const f = typeof Analizador !== 'undefined' ? Analizador.ficha(a) : null;
+      if (!f || f.veredicto !== 'Evitar') return null;
+      return { texto: `${f.razon || 'Riesgo alto.'}${f.base ? ' Es un primer resultado, solo con sus cuentas: pide el informe completo antes de decidir.' : ''}` };
+    }
+  },
+  {
     id: 'tesis_vigilar', nombre: 'Varias hipótesis en duda',
     desc: 'Salta cuando el número de hipótesis marcadas «a vigilar» llega al umbral. Una duda es normal; varias a la vez suelen ser una tesis rompiéndose despacio.',
     tipos: ['accion', 'reit', 'cripto', 'etf', 'fondo', 'bono'], severidad: 'media', accion: 'revisar', umbral: 2, unidad: 'hipótesis',
@@ -3476,6 +3549,18 @@ const CATALOGO = [
     }
   },
   {
+    id: 'base_optimista', nombre: 'Tu escenario base es muy optimista',
+    desc: 'Compara tu precio base con lo que lograron en 3 años las 200 empresas del pasado más parecidas, según el Analizador. Salta si pides más que 8 de cada 10.',
+    tipos: ['accion', 'reit'], severidad: 'baja', accion: 'revisar', umbral: null,
+    evaluar: ({ a }) => {
+      const f = typeof Analizador !== 'undefined' ? Analizador.ficha(a) : null, base = Util.n(a.valoracion.base.precio);
+      if (!f || !base || typeof f.tmax !== 'number' || !f.precio || (f.moneda || 'USD') !== (a.divisa || 'EUR')) return null;
+      const tope = f.precio * (1 + f.tmax);
+      if (base <= tope) return null;
+      return { texto: `Tu precio base es ${Util.num(base)} y solo 2 de cada 10 empresas parecidas pasaron de ${Util.num(tope)} en 3 años. Repasa de dónde sale.` };
+    }
+  },
+  {
     id: 'sobre_bull', nombre: 'El precio supera tu escenario alcista',
     desc: 'El mercado descuenta un futuro mejor que el mejor que tú imaginaste. Aquí el que compra necesita creerse algo que tú no te crees.',
     tipos: ['accion', 'reit'], severidad: 'alta', accion: 'reducir', umbral: 100, unidad: '% del alcista',
@@ -3498,6 +3583,7 @@ const CATALOGO = [
   {
     id: 'per_max', nombre: 'Múltiplo de beneficios por encima de tu techo',
     desc: 'Un filtro rápido y tosco, útil para detectar posiciones que han corrido más que el negocio.',
+    prueba: [6, 5], info: true,
     tipos: ['accion', 'reit'], severidad: 'media', accion: 'revisar', umbral: 25, unidad: 'veces',
     evaluar: ({ a, u }) => {
       const per = Util.n(a.cotizacion.per);
@@ -3508,6 +3594,7 @@ const CATALOGO = [
   {
     id: 'fcf_min', nombre: 'Rentabilidad del flujo de caja insuficiente',
     desc: 'Caja libre entre capitalización. Es lo que el negocio te devuelve de verdad al precio de hoy.',
+    prueba: [18, 6],
     tipos: ['accion', 'reit'], severidad: 'media', accion: 'revisar', umbral: 3, unidad: '% mínimo',
     evaluar: ({ a, u }) => {
       const f = Util.n(a.cotizacion.fcfYield);
@@ -3518,6 +3605,7 @@ const CATALOGO = [
   {
     id: 'deuda_max', nombre: 'Deuda por encima del límite',
     desc: 'Deuda neta entre EBITDA del último ejercicio registrado. El apalancamiento convierte un mal año en un año fatal.',
+    prueba: [15, 10],
     tipos: ['accion', 'reit'], severidad: 'alta', accion: 'revisar', umbral: 3, unidad: 'veces EBITDA',
     evaluar: ({ a, u }) => {
       const d = Calc.ultimo(a, 'deudaEbitda');
@@ -3528,6 +3616,7 @@ const CATALOGO = [
   {
     id: 'roic_deterioro', nombre: 'La rentabilidad del capital cae año tras año',
     desc: 'Cuenta ejercicios consecutivos de caída del ROIC. Es el síntoma más temprano de que la ventaja competitiva se está gastando.',
+    prueba: [12, 10],
     tipos: ['accion', 'reit'], severidad: 'alta', accion: 'revisar', umbral: 2, unidad: 'ejercicios',
     evaluar: ({ a, u }) => {
       const f = Calc.anuales(a);
@@ -3543,7 +3632,8 @@ const CATALOGO = [
   {
     id: 'dilucion', nombre: 'Emisión de acciones nuevas',
     desc: 'Compara el número de acciones del último ejercicio con el anterior. Crecer emitiendo papel es crecer a tu costa.',
-    tipos: ['accion', 'reit'], severidad: 'media', accion: 'revisar', umbral: 1, unidad: '% anual',
+    prueba: [21, 7],
+    tipos: ['accion', 'reit'], severidad: 'media', accion: 'revisar', umbral: 5, unidad: '% anual',
     evaluar: ({ a, u }) => {
       const f = Calc.anuales(a);
       if (f.length < 2) return null;
@@ -3557,6 +3647,7 @@ const CATALOGO = [
   {
     id: 'dividendo_recorte', nombre: 'Recorte del dividendo',
     desc: 'Un recorte rara vez es una sorpresa: suele ser la confirmación de algo que ya estaba en las cuentas.',
+    prueba: [9, 4],
     tipos: ['accion', 'reit'], severidad: 'media', accion: 'revisar', umbral: 0, unidad: '% de caída',
     evaluar: ({ a, u }) => {
       const f = Calc.anuales(a);
@@ -3587,7 +3678,7 @@ const CATALOGO = [
       const tope = Util.n(ajustes.topeSector);
       const s = cartera.sectores.find(x => x.k === (a.sector || '—'));
       if (!tope || !s || s.pct <= tope) return null;
-      return { texto: `El sector ${a.sector} suma un ${Util.num(s.pct)} % de la cartera, por encima de tu tope del ${Util.num(tope, 0)} %.` };
+      return { texto: `${a.sector ? `El sector ${a.sector} suma` : 'Las posiciones sin sector anotado suman'} un ${Util.num(s.pct)} % de la cartera, por encima de tu tope del ${Util.num(tope, 0)} %.` };
     }
   },
   {
@@ -3670,6 +3761,7 @@ const CATALOGO = [
   {
     id: 'multiplo_historico', nombre: 'Múltiplo por encima de su propia historia',
     desc: 'Compara los múltiplos de hoy con la mediana de las tomas guardadas de ese mismo activo. Un PER de 28 no es caro ni barato en abstracto: lo es respecto a lo que esa empresa ha valido normalmente.',
+    prueba: [6, 6], info: true,
     tipos: ['accion', 'reit'], severidad: 'media', accion: 'revisar', umbral: 25, unidad: '% sobre su mediana',
     evaluar: ({ a, u }) => {
       const avisos = [];
@@ -3724,11 +3816,13 @@ const CATALOGO = [
     tipos: ['accion', 'reit', 'cripto'], severidad: 'baja', accion: 'revisar', umbral: 9, unidad: 'meses',
     evaluar: ({ a, u }) => {
       if (a.estado !== 'cartera') return null;
-      const e = (a.estudios || [])[0];
-      const meses = e ? Util.dias(e.fecha, Util.hoy()) / 30.44 : 999;
+      /* Un informe del analizador con su lectura de documentos también cuenta */
+      const f = typeof Analizador !== 'undefined' ? Analizador.ficha(a) : null;
+      const e = [((a.estudios || [])[0] || {}).fecha, f && f.leida ? f.generado : ''].filter(Boolean).sort().pop();
+      const meses = e ? Util.dias(e, Util.hoy()) / 30.44 : 999;
       if (meses < u) return null;
       return { texto: e
-        ? `El último estudio es del ${Util.fecha(e.fecha)}: hace ${Util.num(meses, 0)} meses.`
+        ? `El último estudio es del ${Util.fecha(e)}: hace ${Util.num(meses, 0)} meses.`
         : 'Nunca le has pedido un estudio a fondo.' };
     }
   },
@@ -3786,7 +3880,9 @@ const Motor = (() => {
     return {
       activa: g.activa !== undefined ? g.activa : true,
       umbral: g.umbral !== undefined && g.umbral !== null ? Util.n(g.umbral) : def.umbral,
-      severidad: g.severidad || def.severidad
+      severidad: g.severidad || def.severidad,
+      /* «Solo informa»: se enseña el aviso, pero no cuenta para el veredicto */
+      info: g.info !== undefined ? !!g.info : !!def.info
     };
   }
   function fijar(id, campo, valor) {
@@ -3807,9 +3903,10 @@ const Motor = (() => {
       let res = null;
       try { res = r.evaluar({ a: activo, u: c.umbral, peso, cartera, ajustes, todos }); }
       catch (e) { res = null; }
-      if (res) motivos.push({ id: r.id, nombre: r.nombre, texto: res.texto, severidad: c.severidad, accion: r.accion });
+      if (res) motivos.push({ id: r.id, nombre: r.nombre, texto: res.texto, severidad: c.info ? 'info' : c.severidad, accion: c.info ? 'mantener' : r.accion, info: c.info });
     });
-    const puntos = motivos.reduce((s, m) => s + (PUNTOS[m.severidad] || 1), 0);
+    motivos.sort((x, y) => (x.info ? 1 : 0) - (y.info ? 1 : 0));
+    const puntos = motivos.reduce((s, m) => s + (m.info ? 0 : PUNTOS[m.severidad] || 1), 0);
     let accion = 'mantener';
     motivos.forEach(m => { if (ORDEN_ACC[m.accion] > ORDEN_ACC[accion]) accion = m.accion; });
     if (accion === 'revisar' && puntos >= 6) accion = 'reducir';
@@ -4402,7 +4499,7 @@ const Vistas = (() => {
           <div class="ver-h" data-toggle="${a.id}">
             <div class="ver-id">
               <div class="t">${Util.esc(Util.nombreDe(a))} <span class=\"tk-mini\">${Util.esc(a.ticker)}</span></div>
-              <div class="s">${TIPOS[a.tipo]} · ${Util.esc(a.sector || '—')}${vig ? ' · en vigilancia' : ''} · ${v.motivos.length} ${v.motivos.length === 1 ? 'aviso' : 'avisos'}</div>
+              <div class="s">${TIPOS[a.tipo]} · ${Util.esc(a.sector || '—')}${vig ? ' · en vigilancia' : ''} · ${(n => `${n} ${n === 1 ? 'aviso' : 'avisos'}`)(v.motivos.filter(m => !m.info).length)}</div>
               ${(() => { const e = (a.estudios || [])[0]; return e ? `<div class="titular ${e.leido ? '' : 'nuevo'}">
                 ${e.leido ? '' : '<i></i>'}${Util.esc(e.titular)}<time>${Util.fecha(e.fecha)}</time></div>` : ''; })()}
             </div>
@@ -4411,13 +4508,13 @@ const Vistas = (() => {
               ${vig ? '' : `<div><b class="num">${Util.num(v.peso)} %</b><span>peso</span></div>
               <div><b class="num ${p.latente >= 0 ? 'pos' : 'neg'}">${Util.signo(p.latentePct)} %</b><span>latente</span></div>`}
               <div><b class="num">${m === null ? '—' : Util.signo(m, 0) + ' %'}</b><span>margen</span></div>
-              <div><span class="pill ${vig && !v.motivos.length ? 'neutro' : v.accion}">${vig && !v.motivos.length ? 'Candidata' : `<i class="dot ${v.accion}"></i>${ACCIONES[v.accion]}`}</span></div>
+              <div><span class="pill ${vig && !v.motivos.some(m => !m.info) ? 'neutro' : v.accion}">${vig && !v.motivos.some(m => !m.info) ? 'Candidata' : `<i class="dot ${v.accion}"></i>${ACCIONES[v.accion]}`}</span></div>
             </div>
           </div>
           <div class="ver-b">
             ${v.motivos.length ? `<ul class="motivos">${v.motivos.map(mo => `
               <li class="${mo.severidad}"><i class="sev"></i><div>
-                <b>${Util.esc(mo.nombre)}</b>
+                <b>${Util.esc(mo.nombre)}${mo.info ? ' <small class="mut">solo informa</small>' : ''}</b>
                 <p>${Util.esc(mo.texto)}</p>
               </div></li>`).join('')}</ul>`
               : `<div class="sin-motivos">Ninguna de tus reglas ha saltado. La tesis sigue en pie y el precio no ha llegado a donde dijiste que valía.</div>`}
@@ -5722,18 +5819,21 @@ const Vistas = (() => {
           return `<tr class="regla-row">
             <td class="no-print"><input type="checkbox" ${c.activa ? 'checked' : ''} data-r-on="${r.id}"></td>
             <td class="regla-nom"><b>${Util.esc(r.nombre)}</b><span>${Util.esc(r.desc)}</span>
+              ${r.prueba && (r.umbral === null || Number(c.umbral) === r.umbral) ? `<span class="small">Probada con el pasado: cuando saltó, ${r.prueba[0]} de cada 100 cayeron a la mitad en un año; cuando no, ${r.prueba[1]}.${r.prueba[0] - r.prueba[1] < 2 ? ' Apenas distingue.' : ''}</span>` : ''}
               <span class="small mut">Se aplica a: ${r.tipos.map(t => TIPOS[t]).join(', ')}</span></td>
-            <td class="r">${r.umbral === null
+            <td class="r regla-u">${r.umbral === null
               ? '<span class="mut small">de tus límites</span>'
               : `<input type="number" step="any" class="umbral-in num" value="${c.umbral}" data-r-u="${r.id}">
                  <div class="small mut">${Util.esc(r.unidad || '')}</div>`}</td>
             <td><select class="sev-sel" data-r-s="${r.id}">${Object.entries(SEVERIDADES).map(([k, v]) =>
               `<option value="${k}" ${c.severidad === k ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
-            <td><span class="pill ${r.accion}">${ACCIONES[r.accion]}</span></td>
+            <td>${c.info ? '<span class="pill neutro">Informa</span>' : `<span class="pill ${r.accion}">${ACCIONES[r.accion]}</span>`}
+              <label class="chk small no-print" style="margin-top:6px"><input type="checkbox" ${c.info ? 'checked' : ''} data-r-i="${r.id}"> Solo informa</label></td>
             <td class="r num">${saltos ? `<b>${saltos}</b>` : '<span class="mut">0</span>'}</td>
           </tr>`;
         }).join('')}</tbody>`;
       $$('[data-r-on]').forEach(i => i.onchange = () => { Motor.fijar(i.dataset.rOn, 'activa', i.checked); Store.save(); });
+      $$('[data-r-i]').forEach(i => i.onchange = () => { Motor.fijar(i.dataset.rI, 'info', i.checked); Store.save(); });
       $$('[data-r-u]').forEach(i => i.onchange = () => { Motor.fijar(i.dataset.rU, 'umbral', Util.n(i.value)); Store.save(); });
       $$('[data-r-s]').forEach(i => i.onchange = () => { Motor.fijar(i.dataset.rS, 'severidad', i.value); Store.save(); });
     }
@@ -5997,7 +6097,7 @@ const Vistas = (() => {
       $('#seg-sub').textContent = `${Store.activos().length} activos en seguimiento`;
 
       $('#seg-estado').innerHTML = !v.proximo
-        ? `<div class="sin-motivos">Todavía no has cargado ningún informe. Prepara el encargo, pásamelo y carga aquí el JSON que te devuelva.</div>`
+        ? `<div class="sin-motivos">Todavía no has cargado ningún informe. Pulsa «Pedir datos a Claude» y carga aquí la respuesta.</div>`
         : `<ul class="motivos"><li class="${v.retraso > 0 ? 'alta' : 'baja'}"><i class="sev"></i><div>
             <b>${v.retraso > 0 ? `Toca pedir informe: ${v.retraso} ${v.retraso === 1 ? 'día' : 'días'} de retraso` : `Próximo informe el ${Util.fecha(v.proximo)}`}</b>
             <p>Último cargado el ${Util.fecha(aj.ultimoInforme)}. ${nuevas.length ? `${nuevas.length} ${nuevas.length === 1 ? 'novedad sin procesar' : 'novedades sin procesar'}${altas ? `, ${altas} de impacto alto` : ''}.` : 'Sin novedades pendientes.'}</p>
@@ -6668,6 +6768,7 @@ const Vistas = (() => {
     FiscalV.render();
     AjustesV.render();
     if (typeof Papel !== 'undefined') Papel.render();
+    if (typeof Analizador !== 'undefined') Analizador.refresca();
   }
   return { refrescar, Semaforo, PanelV, RendV, CribaV, ManualV, CarteraV, FilosofiaV, SeguimientoV, DatosV, OpsV, FiscalV, AjustesV };
 })();
@@ -6678,10 +6779,11 @@ const Vistas = (() => {
 <script src="./nube.js"></script>
 <script src="./agenda.js"></script>
 <script src="./catalogo.js"></script>
-<script src="./estudio.js"></script>
 <script src="./papel.js"></script>
 <script src="./brokers.js"></script>
 <script src="./precios.js"></script>
+<script src="./analizador.js"></script>
+<script src="./pedir.js"></script>
 <script>
 /* ═══════════════ FICHA DEL ACTIVO ═══════════════ */
 /* ═══════════════ CÓDIGOS DE BOLSA Y ENLACES ═══════════════
@@ -6779,8 +6881,10 @@ const Ficha = (() => {
       </details>
 
       ${v.motivos.length ? `<ul class="motivos" style="margin-bottom:16px">${v.motivos.map(mo => `
-        <li class="${mo.severidad}"><i class="sev"></i><div><b>${Util.esc(mo.nombre)}</b><p>${Util.esc(mo.texto)}</p></div></li>`).join('')}</ul>`
+        <li class="${mo.severidad}"><i class="sev"></i><div><b>${Util.esc(mo.nombre)}${mo.info ? ' <small class="mut">solo informa</small>' : ''}</b><p>${Util.esc(mo.texto)}</p></div></li>`).join('')}</ul>`
         : `<div class="sin-motivos" style="margin-bottom:16px">Ninguna regla ha saltado sobre esta posición.</div>`}
+
+      ${typeof Analizador !== 'undefined' ? Analizador.tarjeta(a) : ''}
 
       <div class="ficha-grid">
         <div>
@@ -6824,7 +6928,7 @@ const Ficha = (() => {
             const es = (a.estudios || []);
             if (!es.length) return `<div class="card"><div class="card-h"><h3>Estudios</h3></div>
               <div class="card-b"><div class="sin-motivos">Todavía no has pedido ninguno.
-              Desde Cartera, botón «Encargar estudio».</div></div></div>`;
+              Desde Cartera, «Pedir datos a Claude», tamaño «A fondo».</div></div></div>`;
             return `<div class="card"><div class="card-h"><h3>Estudios</h3>
               <div class="sub">${es.length} ${es.length === 1 ? 'informe' : 'informes'} · se guardan los ocho últimos</div></div>
               <div class="card-b">${es.map((e, i) => `
@@ -7453,7 +7557,8 @@ const Datos = (() => {
   });
 
   function exportar() {
-    const d = Store.get();
+    const an = typeof Analizador !== 'undefined' ? Analizador.paraCopia() : null;
+    const d = an ? Object.assign({}, Store.get(), { analizadorInformes: an }) : Store.get();
     Util.bajar(`cartera_${Util.hoy()}.json`, JSON.stringify(d, null, 2));
     Store.ajustes().ultimaExportacion = Util.hoy();
     Store.guardar(); Vistas.refrescar();
@@ -7465,7 +7570,7 @@ const Datos = (() => {
     Util.leerArchivo('.json', (txt, nombre) => {
       let d; try { d = JSON.parse(txt); } catch (e) { Util.toast('Ese archivo no es un JSON válido', 'err'); return; }
       if (!d || (!Array.isArray(d.activos) && !Array.isArray(d.operaciones))) {
-        Util.toast('Esto no parece un archivo de la consola. ¿Querías «Cargar informe»?', 'err'); return;
+        Util.toast('Esto no parece un archivo de la consola. ¿Querías «Cargar la respuesta»?', 'err'); return;
       }
       const ahora = cuenta(Store.get()), entra = cuenta(Store.normalizar(JSON.parse(txt)));
       const fila = (et, a, b) => {
@@ -7494,6 +7599,7 @@ const Datos = (() => {
         pie: `<button class="btn" data-cerrar>Cancelar</button>
               <button class="btn ${pierde ? 'danger' : 'pri'}" id="im-ok">Abrir y sustituir</button>`,
         alAbrir: () => $('#im-ok').onclick = () => {
+          if (d.analizadorInformes) { if (typeof Analizador !== 'undefined') Analizador.restaura(d.analizadorInformes); delete d.analizadorInformes; }
           Store.marcar('Apertura del archivo ' + (nombre || ''));
           Store.reemplazar(d); Vistas.refrescar(); Modal.cerrar();
           Util.toast('Archivo abierto');
@@ -7515,7 +7621,8 @@ const Datos = (() => {
     let d; try { d = JSON.parse(t); } catch (e) { return null; }
     if (!d || typeof d !== 'object') return null;
     const bloques = ['activos', 'datos', 'precios', 'noticias', 'hipotesis',
-                     'fundamentales', 'operaciones', 'manual', 'filtros', 'benchmark'];
+                     'fundamentales', 'operaciones', 'manual', 'filtros', 'benchmark', 'analizador'];
+    if (d.formato === 'informe-analizador') return d;
     return bloques.some(k => Array.isArray(d[k])) ? d : null;
   }
 
@@ -7523,7 +7630,28 @@ const Datos = (() => {
     /* Si alguien abre aquí el extracto del bróker, se lleva a su sitio */
     if (typeof Brokers !== 'undefined' && Brokers.reconoce(txt)) { Brokers.abrir(txt, nombre); return; }
     let d; try { d = JSON.parse(txt); } catch (e) { Util.toast('Ese archivo no es un JSON válido', 'err'); return; }
+    /* Los informes del analizador se abren primero allí: traen también indicadores
+       y cifras para la consola, y todo se enseña junto antes de aceptar */
+    if (typeof Analizador !== 'undefined' && Analizador.trae(d)) {
+      Util.toast('Leyendo los informes…');
+      Analizador.recibe(d).then(r => ensena(r.d, nombre, r)).catch(e => { console.error(e); Util.toast('No se han podido leer los informes', 'err'); });
+      return;
+    }
+    ensena(d, nombre, null);
+  }
+
+  function ensena(d, nombre, an) {
       const pv = Store.previsualizar(d);
+      if (an) {
+        /* Seis ejercicios nuevos de una empresa caben en una línea */
+        const g = {}; pv.cambios.forEach(c => { if (c.tipo === 'Cifras' && c.clase === 'nuevo') (g[c.activo] = g[c.activo] || []).push(c); });
+        Object.values(g).filter(l => l.length > 2).forEach(l => {
+          const p = l.map(c => (/Ejercicio (\S+?):/.exec(c.texto) || [])[1]).filter(Boolean).sort();
+          l[0].texto = `Cifras de ${l.length} ejercicios, de ${p[0]} a ${p[p.length - 1]}`;
+          pv.cambios = pv.cambios.filter(c => c === l[0] || !l.includes(c));
+        });
+        pv.cambios.unshift(...an.lineas); pv.avisos.unshift(...an.avisos);
+      }
       const reales = pv.cambios.filter(c => c.clase !== 'igual');
 
       Modal.abrir({
@@ -7553,9 +7681,10 @@ const Datos = (() => {
               <button class="btn pri" id="pq-ok" ${reales.length ? '' : 'disabled'}>Cargar estos cambios</button>`,
         alAbrir: () => { const b = $('#pq-ok'); if (b) b.onclick = () => {
           Store.marcar('Carga del informe ' + (nombre || Util.fecha(d.fecha || Util.hoy())));
-          const r = Store.fusionar(d);
+          const r = Store.fusionar(d, { silencioso: !!(an && an.silencioso) });
           Store.save(); Modal.cerrar();
           const partes = [];
+          if (an && an.lineas.length) { partes.push(`${an.lineas.length} ${an.lineas.length === 1 ? 'informe' : 'informes'} del analizador`); an.alAceptar(); }
           if (r.precios) partes.push(`${r.precios} tomas`);
           if (r.noticias) partes.push(`${r.noticias} novedades`);
           if (r.hipotesis) partes.push(`${r.hipotesis} hipótesis`);
@@ -7610,144 +7739,9 @@ const Privacidad = (() => {
   return { NIVELES, nivel, poner, situacion, aviso, selector };
 })();
 
-/* ═══════════════ ENCARGO DE SEGUIMIENTO ═══════════════
-   Convierte el estado de la cartera en un encargo listo para pegar en un chat.
-   La gracia no es pedir «novedades»: es pedir que se compruebe cada hipótesis
-   concreta que sostiene cada posición, y que la respuesta vuelva como paquete. */
+/* ═══════════════ NOVEDADES A MANO ═══════════════
+   La petición de datos a Claude está en pedir.js */
 const Encargo = (() => {
-
-  function texto() {
-    const aj = Store.ajustes();
-    const v = Vistas.SeguimientoV.vencimiento();
-    const desde = aj.ultimoInforme || '';
-    const acts = Store.activos().filter(a => a.estado === 'cartera' || a.estado === 'vigilancia');
-
-    const bloques = acts.map(a => {
-      const p = Calc.posicion(a.id);
-      const L = [];
-      L.push(`── ${a.ticker} · ${a.nombre}`);
-      L.push(`   ${TIPOS[a.tipo]} · ${a.sector || 'sector sin anotar'} · ${a.pais || 'país sin anotar'}${a.isin ? ' · ISIN ' + a.isin : ''}${a.mercado ? ' · ' + a.mercado : ''}`);
-      L.push(`   Situación: ${Privacidad.situacion(a)}`);
-      L.push(`   Precio que tengo guardado: ${Util.num(a.cotizacion.precio)} ${a.divisa} a fecha ${a.cotizacion.fecha || 'desconocida'}`);
-      L.push(a.serie.length
-        ? `   Histórico de indicadores: ${a.serie.length} tomas, la última del ${Util.fecha(a.serie[a.serie.length - 1].fecha)}${a.serie[a.serie.length - 1].fuente ? ' (' + a.serie[a.serie.length - 1].fuente + ')' : ''}`
-        : '   No tengo ninguna toma de indicadores guardada: esta sería la primera.');
-      if (a.fundamentales.length) L.push(`   Últimas cifras que tengo: ejercicio ${a.fundamentales[a.fundamentales.length - 1].periodo}`);
-      else L.push('   No tengo ninguna cifra del negocio registrada.');
-      const abiertas = a.tesis.hipotesis.filter(h => h.estado !== 'rota');
-      if (abiertas.length) {
-        L.push('   Hipótesis que quiero que compruebes:');
-        abiertas.forEach((h, i) => {
-          L.push(`     ${i + 1}. [${ESTADOS_HIPO[h.estado]}] ${h.texto}`);
-          L.push(`        Se mide con: ${h.metrica || 'sin métrica anotada'} · Espero: ${h.esperado || 'sin valor anotado'} · Plazo: ${h.plazo ? Util.fecha(h.plazo) : 'sin plazo'}`);
-          if (h.evidencia) L.push(`        Lo último que sé: ${h.evidencia}`);
-        });
-      }
-      const rotas = a.tesis.hipotesis.filter(h => h.estado === 'rota');
-      if (rotas.length) L.push(`   Ya doy por rotas (no hace falta insistir): ${rotas.map(h => h.texto).join('; ')}`);
-      if (a.tesis.riesgos.length) L.push(`   Riesgos que vigilo: ${a.tesis.riesgos.map(r => r.texto).join(' ')}`);
-      return L.join('\n');
-    });
-
-    const esquema = [
-      '{',
-      '  "fecha": "AAAA-MM-DD",              // día en que preparas el informe',
-      '  "desde": "AAAA-MM-DD",              // primer día del periodo cubierto',
-      '  "resumen": "Una sola línea con lo más importante del periodo",',
-      '  "datos": [                          // una toma por activo, con los indicadores de la lista',
-      '    { "ticker": "XXX", "fecha": "AAAA-MM-DD", "fuente": "De dónde salen estos múltiplos",',
-      '      ' + METRICAS.map(m => '"' + m.k + '": 0').join(', ') + ' }',
-      '  ],',
-      '  "noticias": [',
-      '    { "ticker": "XXX", "fecha": "AAAA-MM-DD", "titular": "Frase corta y concreta",',
-      '      "resumen": "Dos o tres frases con el hecho, sin adjetivos",',
-      '      "fuente": "Quién lo publica", "url": "https://...",',
-      '      "impacto": "alto | medio | bajo",',
-      '      "tipo": "resultados | regulatorio | operativo | mercado | otro",',
-      '      "efecto": "refuerza | debilita | incierto" }',
-      '  ],',
-      '  "hipotesis": [',
-      '    { "ticker": "XXX", "texto": "las primeras palabras de mi hipótesis, para identificarla",',
-      '      "evidencia": "El dato nuevo, con su cifra y su fecha",',
-      '      "estadoSugerido": "cumpliendo | vigilar | rota | pendiente",',
-      '      "fecha": "AAAA-MM-DD" }',
-      '  ],',
-      '  "benchmark": [                      // nivel del índice de referencia, si lo tengo pedido',
-      '    { "nombre": "Nombre del índice", "fecha": "AAAA-MM-DD", "valor": 0 }',
-      '  ],',
-      '  "fundamentales": [',
-      '    { "ticker": "XXX", "periodo": "2026", "ventas": 0, "ebit": 0, "bpa": 0, "fcf": 0,',
-      '      // periodo: "2026" solo para ejercicios completos; parciales como "2026H1" o "2026Q3"',
-      '      "roic": 0, "margen": 0, "deudaEbitda": 0, "acciones": 0, "dividendo": 0 }',
-      '  ]',
-      '}'
-    ].join('\n');
-
-    return [
-      `ENCARGO DE SEGUIMIENTO DE CARTERA · preparado el ${Util.fecha(Util.hoy())}`,
-      desde ? `Periodo a cubrir: desde el ${Util.fecha(desde)} hasta hoy.` : 'Periodo a cubrir: los últimos tres meses.',
-      Privacidad.aviso(),
-      '',
-      'Haz de analista de seguimiento de mi cartera. Busca en la web qué ha pasado con los activos de la lista durante el periodo y devuélveme el resultado como un único bloque JSON con el esquema del final, sin texto antes ni después.',
-      '',
-      'QUÉ NECESITO',
-      '1. Una toma completa de indicadores por activo, con la lista de abajo. Es la parte que quiero que no falle nunca: cada informe añade una fila a mi histórico y lo que me interesa es poder comparar el dato de hoy con el de esa misma empresa hace dos años. Rellena todos los que encuentres y deja fuera los que no.',
-      '2. Novedades del periodo que afecten al negocio: resultados, cambios de previsiones, operaciones corporativas, cambios regulatorios, movimientos de directivos o de accionistas de referencia. Si una noticia no afecta al negocio ni a ninguna de mis hipótesis, déjala fuera: prefiero tres noticias que importen a treinta que no.',
-      '3. Para cada hipótesis que te listo abajo, dime si has encontrado evidencia nueva, cuál es y si te parece que sigue cumpliéndose, conviene vigilarla o está rota. Esa es la parte importante del encargo.',
-      '4. Si se han publicado cuentas nuevas, añade la fila de cifras del ejercicio o semestre.',
-      '',
-      'CÓMO QUIERO QUE TRABAJES',
-      '· Prioriza fuentes primarias: hechos relevantes, informes y presentaciones de la propia compañía, boletines oficiales y reguladores. Los medios, solo si aportan algo que no esté en la fuente primaria.',
-      '· Fecha cada dato. Si algo no lo encuentras, deja el campo fuera en lugar de estimarlo, y dime en el resumen qué no has podido comprobar.',
-      '· Distingue siempre el hecho de tu interpretación: el hecho va en el resumen de la noticia, tu lectura va en el campo del efecto.',
-      '· No me des recomendaciones de comprar o vender. Las reglas de venta ya las tengo escritas y las aplica mi programa; lo que necesito de ti son datos comprobables y bien fechados.',
-      '',
-      '═══ INDICADORES DE CADA TOMA ═══',
-      '',
-      'Calcúlalos siempre igual, informe tras informe, o el histórico deja de servir. Si una fuente los da de otra forma (por ejemplo, beneficio ajustado en vez de contable), dímelo en el resumen en vez de mezclarlos.',
-      '',
-      METRICAS.map(m => `· ${m.k}: ${m.n}${m.def ? ' — ' + m.def : ''}`).join('\n'),
-      '',
-      '═══ FUENTES ═══',
-      '',
-      Store.ajustes().fuentes || 'Fuentes primarias siempre que sea posible.',
-      'Anota en el campo «fuente» de cada toma de dónde has sacado los múltiplos, y usa la misma en los informes siguientes.',
-      '',
-      '═══ MIS POSICIONES ═══',
-      '',
-      bloques.join('\n\n'),
-      '',
-      '═══ ESQUEMA DE LA RESPUESTA ═══',
-      '',
-      esquema
-    ].join('\n');
-  }
-
-  function abrir() {
-    const t = texto();
-    Modal.abrir({
-      titulo: 'Encargo de seguimiento', ancho: true,
-      cuerpo: `
-        <p class="soft small" style="margin-bottom:12px">
-          Cópialo y pégalo en un chat nuevo, o guárdalo como instrucción de una tarea programada
-          para que se repita solo. Lo que te devuelva se carga con «Cargar informe».</p>
-        ${Privacidad.selector('en-priv')}
-        <textarea id="en-txt" style="min-height:420px;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px;line-height:1.5">${Util.esc(t)}</textarea>`,
-      pie: `<button class="btn" data-cerrar>Cerrar</button>
-            <button class="btn" id="en-txt-dl">Guardar como archivo</button>
-            <button class="btn pri" id="en-copiar">Copiar al portapapeles</button>`,
-      alAbrir: () => {
-        $('#en-priv').onchange = () => { Privacidad.poner($('#en-priv').value); $('#en-txt').value = texto(); };
-        $('#en-copiar').onclick = () => {
-          const ta = $('#en-txt'); ta.select();
-          navigator.clipboard ? navigator.clipboard.writeText(ta.value).then(
-            () => Util.toast('Encargo copiado'), () => { document.execCommand('copy'); Util.toast('Encargo copiado'); })
-            : (document.execCommand('copy'), Util.toast('Encargo copiado'));
-        };
-        $('#en-txt-dl').onclick = () => Util.bajar(`encargo_${Util.hoy()}.txt`, $('#en-txt').value, 'text/plain');
-      }
-    });
-  }
 
   function noticiaManual() {
     const acts = Store.activos();
@@ -7780,7 +7774,7 @@ const Encargo = (() => {
       }
     });
   }
-  return { abrir, texto, noticiaManual };
+  return { noticiaManual };
 })();
 
 /* ═══════════════ SIMULADOR DE VENTA ═══════════════
@@ -8073,7 +8067,7 @@ const Bloques = (() => {
     const p = panelActivo(); if (!p) return;
     const nav = p.querySelector('.subnav'); if (!nav) return;
     const corte = nav.getBoundingClientRect().bottom + 24;
-    const bs = [...p.querySelectorAll('.bloque-sec')];
+    const bs = [...p.querySelectorAll('.bloque-sec')]; if (!bs.length) return;   /* en el Analizador la barra cambia de vista, no de bloque */
     let actual = bs[0] && bs[0].id;
     bs.forEach(b => { if (b.getBoundingClientRect().top <= corte) actual = b.id; });
     /* Al final de la página, el último bloque aunque sea corto */
@@ -8336,7 +8330,7 @@ const App = (() => {
   };
   $('#btn-precios').onclick = Ops.precios;
   $('#btn-comparar').onclick = Comp.elegir;
-  $('#btn-estudio').onclick = () => Estudio.abrir();
+  $('#btn-estudio').onclick = () => Pedir.abrir({ quien: 'cartera' });
   $('#btn-cb-importar').onclick = () => Vistas.CribaV.importar();
   $('#btn-cb-csv').onclick = () => Vistas.CribaV.exportar();
   $('#btn-cb-vaciar').onclick = () => Vistas.CribaV.vaciar();
@@ -8351,9 +8345,9 @@ const App = (() => {
   $('#btn-nuevo-activo').onclick = Ficha.nuevoActivo;
   $('#btn-nueva-op').onclick = () => Ops.nueva(null, 'compra');
   $('#btn-importar-ops').onclick = Ops.importarCSV;
-  $('#btn-encargo').onclick = Encargo.abrir;
+  $('#btn-encargo').onclick = () => Pedir.abrir({ quien: 'todas' });
   $('#btn-noticia').onclick = Encargo.noticiaManual;
-  $('#btn-cargar-informe').onclick = Datos.paquete;
+  $('#btn-cargar-informe').onclick = () => Analizador.cargar();
   $('#seg-filtro').onchange = () => Vistas.SeguimientoV.render();
   $('#seg-fuentes').onchange = () => { Store.ajustes().fuentes = $('#seg-fuentes').value; Store.guardar(); };
   $('#btn-toma').onclick = Tomas.manual;
@@ -8413,6 +8407,7 @@ const App = (() => {
   Bloques.init();
   ModoCartera.init();
   App.init();
+  if (typeof Analizador !== 'undefined') Analizador.init();
   if (typeof Nube !== 'undefined') Nube.init();
   Store.autocopia(true);
   setInterval(() => Store.autocopia(), 300000);

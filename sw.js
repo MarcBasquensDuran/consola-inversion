@@ -5,7 +5,7 @@
    Es lo único que hay que tocar aquí: al cambiar, el móvil se entera
    de que hay versión nueva y te avisa para recargar.
    ═══════════════════════════════════════════════════════════════ */
-const VERSION = 'v17';
+const VERSION = 'v19';
 
 const CACHE = 'consola-' + VERSION;
 const ARCHIVOS = [
@@ -17,10 +17,11 @@ const ARCHIVOS = [
   './nube.js',
   './agenda.js',
   './catalogo.js',
-  './estudio.js',
+  './pedir.js',
   './papel.js',
   './brokers.js',
   './precios.js',
+  './analizador.js',
   './icono-192.png',
   './icono-512.png',
   './icono-512-maskable.png',
@@ -31,7 +32,10 @@ const ARCHIVOS = [
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(ARCHIVOS))
+      .then(c => c.addAll(ARCHIVOS)
+        /* El analizador pesa más (unos 5 MB): va aparte para que, si tarda o
+           falta, el resto de la consola siga funcionando sin conexión */
+        .then(() => { c.add('./analizador.html').catch(() => {}); }))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())   /* si falla un archivo, no bloquear */
   );
@@ -63,7 +67,8 @@ self.addEventListener('fetch', e => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+      .catch(() => caches.match(req).then(r => r ||
+        (req.url.includes('analizador.html') ? Response.error() : caches.match('./index.html'))))
   );
 });
 

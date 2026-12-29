@@ -1,0 +1,62 @@
+PUESTA AL DÍA DE LA BASE · 2026-12-29 (la anterior era del 2026-12-28)
+
+COMPROBACIONES
+bien  El número de empresas no cambia más de un 12%: 3539 → 3879
+bien  Las cifras de los años que ya estaban siguen igual: ventas 100.0%, activo 100.0%, neto 100.0%, caja_negocio 100.0%, deuda_larga 100.0%
+bien  No faltan más datos que antes: ventas 83.4%, activo 100.0%, neto 99.5%, caja_negocio 99.1%
+bien  Los veredictos se reparten parecido: antes {'Normal': 35.9, 'Sin veredicto': 21.3, 'Empresa sólida': 13.6, 'Faltan datos': 2.8, 'Evitar': 26.4}; ahora {'Normal': 34.0, 'Sin veredicto': 20.7, 'Empresa sólida': 12.4, 'Faltan datos': 2.8, 'Evitar': 30.1}
+bien  Las fórmulas funcionan con todas: 0 fallos
+bien  Casi todas tienen historial: 3640
+bien  Hay cuentas nuevas: 0 empresas con un cierre más nuevo
+
+Entran 340: ARTW, BRN, BIO, BC, SUNE, CIA, TXMD, EDUC, RVTY, MSN, FWDI, FRD, GGG, GEF, PNRG, MKC, SLNH, MSB, MXC, NRUC, BMRA, IHT, NEON, SENEA, AOS, VNRX, DCM, VLGEA, GBR, TOMZ, ONTO, BCHT, TWAV, ERNA, DSS, NAII, HNRG, DWSN, JACK, SNGX, AD, CHSCL, LINK, MLSS, ARTNA, TULP, AEMD, QUIK, JCTC, GURE, CAPS, CENT, ENVB, TOVX, MCRI, CMCT, URBN, PPIH, RIME, EFOI…
+Salen 0 (ya no cotizan en una bolsa grande o sin cuentas recientes): 
+Cambian de veredicto 48 de 3539:
+  ADI · Analog Devices, Inc.: Normal → Empresa sólida
+  APH · Amphenol Corporation: Empresa sólida → Normal
+  AXIL · Axil Brands, Inc.: Empresa sólida → Normal
+  BRBR · BellRing Brands, Inc.: Empresa sólida → Normal
+  CBT · Cabot Corporation: Normal → Empresa sólida
+  CLVT · Clarivate PLC: Evitar → Normal
+  DDOG · Datadog, Inc.: Empresa sólida → Normal
+  DNOW · Dnow Inc.: Normal → Evitar
+  EGY · Vaalco Energy Inc: Evitar → Normal
+  EPM · Evolution Petroleum Corp: Normal → Evitar
+  FC · Franklin Covey CO.: Empresa sólida → Normal
+  FSLR · First Solar, Inc.: Empresa sólida → Normal
+  FTEK · Fuel Tech, Inc.: Normal → Evitar
+  GKOS · Glaukos Corp: Normal → Evitar
+  INFU · Infusystem Holdings, Inc: Empresa sólida → Normal
+  INGR · Ingredion Incorporated: Normal → Empresa sólida
+  JBTM · JBT Marel Corporation: Normal → Evitar
+  JJSF · J&J Snack Foods Corp.: Empresa sólida → Normal
+  KLIC · Kulicke and Soffa Industries, Inc.: Empresa sólida → Normal
+  KRO · Kronos Worldwide, Inc.: Normal → Evitar
+  LFMD · Lifemd, Inc.: Normal → Evitar
+  LITE · Lumentum Holdings Inc.: Evitar → Normal
+  MBLY · Mobileye Global Inc.: Normal → Evitar
+  MCHX · Marchex, Inc.: Normal → Evitar
+  MED · Medifast, Inc.: Normal → Evitar
+  MELI · MercadoLibre, Inc.: Empresa sólida → Normal
+  MKTW · MarketWise, Inc.: Normal → Empresa sólida
+  NCMI · National Cinemedia, Inc.: Normal → Evitar
+  ORGO · Organogenesis Holdings Inc.: Normal → Evitar
+  PAMT · Pamt Corp: Evitar → Normal
+  PAYS · Paysign, Inc.: Normal → Empresa sólida
+  PMTS · CPI Card Group Inc.: Empresa sólida → Normal
+  PRGO · Perrigo Company plc: Normal → Evitar
+  R · Ryder System Inc: Empresa sólida → Normal
+  REAL · TheRealReal, Inc.: Normal → Evitar
+  RNG · RingCentral, Inc.: Normal → Empresa sólida
+  S · Sentinelone, Inc: Normal → Evitar
+  SBGI · Sinclair, Inc.: Evitar → Normal
+  TALO · Talos Energy Inc.: Evitar → Normal
+  TYL · Tyler Technologies, Inc.: Normal → Empresa sólida
+  VRRM · Verra Mobility Corporation: Empresa sólida → Normal
+  VRT · Vertiv Holdings Co: Empresa sólida → Normal
+  VTS · Vitesse Energy, Inc.: Normal → Evitar
+  VTSI · Virtra, Inc.: Evitar → Normal
+  WU · The Western Union Company: Empresa sólida → Normal
+  XPER · Xperi Inc.: Normal → Evitar
+  ZS · Zscaler, Inc.: Normal → Evitar
+  ZYME · Zymeworks Inc.: Evitar → Normal

@@ -327,6 +327,8 @@ const Nube = (() => {
       else refrescarIndicador();
       /* Con Drive ya al día y la sesión abierta, toca mirar los precios */
       if (res.estado !== 'necesita-decision' && typeof Precios !== 'undefined') setTimeout(() => Precios.trasSincronizar(), 400);
+      /* Los informes del analizador van en su propio archivo */
+      if (res.estado !== 'necesita-decision' && typeof Analizador !== 'undefined') setTimeout(() => Analizador.sincroniza(), 900);
       return res;
     }).catch(e => {
       sincronizando = false;
@@ -527,5 +529,6 @@ const Nube = (() => {
 
   return { init, sincronizar, desconectar, estado: () => est, hayClientId,
            refrescarIndicador, pintarAjustes, preguntarPrimeraVez, leerBase, guardarBase,
-           api, pedirToken, guardarEstado, scopes };
+           api, pedirToken, guardarEstado, scopes,
+           piezas: { buscar, descargar, subir, asegurarCarpeta } };
 })();
