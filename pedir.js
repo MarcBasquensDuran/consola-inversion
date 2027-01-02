@@ -22,7 +22,7 @@ const Pedir = (() => {
   /* Cuánto cabe en una respuesta: a fondo, menos empresas por tanda */
   const CABE = { rapido: 12, normal: 4, fondo: 3 };
   const URGE = ['todo', 'precio', 'cuentas', 'cifras', 'anos', 'repasa', 'caida', 'vigilar'];
-  const RAPIDO = ['precio', 'cuentas', 'cifras', 'repasa', 'caida', 'vigilar'];
+  const RAPIDO = ['precio', 'cuentas', 'cifras', 'repasa', 'caida', 'vigilar', 'hitos'];
   const esEmpresa = a => a.tipo === 'accion' || a.tipo === 'reit';
   const lista = () => Store.activos().filter(a => a.estado === 'cartera' || a.estado === 'vigilancia');
   const guardado = () => Object.assign({ tam: 'normal', quien: 'faltan', extra: '' }, Store.ajustes().peticion || {});

@@ -741,3 +741,43 @@ VERSIÓN 19 · UNA SOLA PETICIÓN, ¿ACIERTA?, BUSCADOR Y MÁS
   antes de cambiar nada. Cada vez deja la lista de empresas que
   entran, salen o cambian de veredicto en
   herramientas/ultimo-informe.txt.
+
+VERSIÓN 20 · SOLIDEZ, PALANCA, PROBABILIDAD Y TOTAL
+==============================================================
+
+  Archivos: index.html, analizador.js, analizador.html, pedir.js, sw.js,
+  LEEME.txt y la carpeta «herramientas». No toques config.js. No hay
+  que cambiar nada en Google.
+
+  LA TABLA
+  En Analizador > Mis empresas, cuatro números por empresa con color.
+  Toca uno para ver de dónde sale. Se ordena y se filtra.
+  · Solidez (0 a 100): si es un buen negocio. Ocho aspectos, cada uno
+    con su peso, más lo leído. El precio ya no entra aquí.
+  · Palanca (-100 a 100): lo que gana frente a lo que pierde si pasa
+    algo concreto: una ley, una tecnología, un miedo, un ciclo.
+  · Probabilidad: de que salga bien, según casos parecidos. El color
+    dice si llega a la necesaria, no si es alta.
+  · Total (0 a 100): la solidez más la mitad de lo que la palanca gana
+    o pierde de media. Suma 20 como mucho y resta 40 como mucho. Con
+    «Evitar» no pasa de 30.
+
+  QUÉ ESTÁ PROBADO
+  La solidez: 4.759 casos de 2018 a 2024. Acierta algo más que la nota
+  anterior, no mucho más. La palanca no se puede probar con el pasado: hacen falta
+  unas 30 situaciones resueltas. Hasta entonces, el total sirve para
+  saber dónde mirar, no para decidir.
+
+  PESTAÑA «SITUACIONES», DENTRO DEL ANALIZADOR
+  Calculadora para probar tus números, tus palancas, varias a la vez,
+  mapas de sector (redes eléctricas, productos sanitarios y cobre),
+  casos parecidos y registro de aciertos.
+
+  PEDIR DATOS
+  La petición pide también las palancas y qué pasó con las que ya
+  tenían fecha. Esas fechas salen en tu calendario.
+
+  PONER AL DÍA LOS MAPAS DE SECTOR (cada tres meses)
+  Pide en un chat: «Pon al día los mapas de sector». Lo hace el
+  programa herramientas/situaciones.py, que no guarda nada si falta
+  una fuente. Los mapas avisan cuando se quedan viejos.
